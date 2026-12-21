@@ -1,5 +1,7 @@
 # Condorcet extensions and reinforcement with four or more candidates
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25468880.svg)](https://doi.org/10.5281/zenodo.25468880)
+
 0xAttrition, 2026
 
 Two districts both elect Alice. Merge their ballots and Alice loses. With four or more candidates, every rule that respects head-to-head winners has this problem once there are 5 voters.
@@ -19,7 +21,7 @@ With four or more candidates it works for up to 4 voters and fails for 5. This i
 - 4 voters: elect the Condorcet winner if there is one, otherwise the candidates with the most first places.
 - 5 voters: for four candidates, 34 elections with 2 or 3 voters are enough to rule out every rule. More candidates reduce to four, because with 2 or 3 voters a candidate that everyone puts at the bottom can't win.
 
-The proof is in the paper. `Challenge.lean` has the definitions and the theorem, `Reinforcement/` has the proof.
+The proof is in the [paper](https://doi.org/10.5281/zenodo.25468880). `Challenge.lean` has the definitions and the theorem, `Reinforcement/` has the proof.
 
 ## Build
 

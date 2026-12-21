@@ -19,6 +19,7 @@ sources:
   - title: "Condorcet Extensions and Reinforcement with Four or More Candidates"
     authors:
       - "0xAttrition"
+    id: "doi:10.5281/zenodo.25468880"
     type: "original-proof"
     relationship: "other"
     note: "Original proof and its Lean 4 formalization."
