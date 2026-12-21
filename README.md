@@ -4,7 +4,7 @@
 
 0xAttrition, 2026
 
-An election for who runs the internet is counted in two rooms and the Cloudflare CEO wins both. Count the same votes in one room and Mert wins. With four or more candidates, every rule that respects head-to-head winners has this problem once there are 5 voters.
+An election for who runs the internet is counted in two rooms and the Cloudflare CEO wins both. Count the same votes in one room and the CEO loses to Mert. With four or more candidates, every rule that respects head-to-head winners has this problem once there are 5 voters.
 
 ![Which numbers of candidates and voters allow a rule](reinforcement.png)
 
