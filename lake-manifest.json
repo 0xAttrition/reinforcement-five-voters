@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«reinforcement-five-voters»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

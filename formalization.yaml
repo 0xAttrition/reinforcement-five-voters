@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Condorcet Extensions and Reinforcement with Four or More Candidates"
+  description: >-
+    With four or more candidates, anonymous Condorcet extensions can satisfy reinforcement for up to 4 voters and not for up to 5, for set-valued and for single-winner rules.
+  authors:
+    - "0xAttrition"
+  license: "MIT"
+  responsible_maintainers:
+    - "0xAttrition"
+
+classification:
+  arxiv: ["cs.GT", "econ.TH"]
+  msc2020: ["91B14", "91B12"]
+
+sources:
+  - title: "Condorcet Extensions and Reinforcement with Four or More Candidates"
+    authors:
+      - "0xAttrition"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original proof and its Lean 4 formalization."
+  - title: "Condorcet-consistent choice among three candidates"
+    authors:
+      - "Felix Brandt"
+      - "Chris Dong"
+      - "Dominik Peters"
+    id: "doi:10.1016/j.geb.2025.05.005"
+    type: "article"
+    location: "Games and Economic Behavior, 153:113-130 (2025)"
+    relationship: "background"
+    note: "Settles the case of three candidates, where the limit is 7 voters."
+  - title: "A Consistent Extension of Condorcet's Election Principle"
+    authors:
+      - "H. P. Young"
+      - "A. Levenglick"
+    id: "doi:10.1137/0135023"
+    type: "article"
+    location: "SIAM Journal on Applied Mathematics, 35(2):285-300 (1978)"
+    relationship: "background"
+    note: "Shows that no Condorcet extension satisfies reinforcement."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All numbers of candidates from 4 up, strict rankings, anonymous rules. Three candidates and rules that are not anonymous are not covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Reinforcement.five_voters"
+      file: "Reinforcement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon"
+        - "claude-opus-5-5"
+      framework: "Antigravity, Claude Code"
+      tool_setup: >-
+        SAT search for the impossibility and for a small set of elections, then a generated Lean derivation and a hand-structured reduction to four candidates.
+
+fidelity:
+  divergences: >-
+    None known. Elections are lists of rankings and rules are required to be invariant under permutations of the list. Rules are only constrained on electorates within the voter limit.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: >-
+    Solved the cases of three and four candidates again with separate code, read the definitions, and ran the three-kernel comparator.
+
+alignment:
+  namespace: "Reinforcement"
+  statements:
+    - source: "Theorem 1 of the paper"
+      lean: "Reinforcement.five_voters"
+      module: "Reinforcement"
+      status: "proved"
